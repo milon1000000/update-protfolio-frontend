@@ -1,80 +1,123 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { aboutInfo } from "../assets/assets";
+import { aboutDetails, aboutInfo, profileInfo } from "../assets/assets";
 
 function About() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
+    <motion.section
+      initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeInOut" }}
-      viewport={{ once: true }}
+      viewport={{ once: true, amount: 0.1 }}
       id="about"
-      className="py-20 bg-gray-50/60 text-gray-900"
+      className="py-24 bg-gray-50/70 text-gray-900"
     >
-      <div className="container mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-900">
-          About <span className="text-blue-600">Me</span>
-        </h2>
-        <p className="text-gray-600 text-center max-w-2xl mx-auto mb-16">
-          Get to know more about my background, skills, and passion
-        </p>
+      <div className="container mx-auto px-6 max-w-6xl">
+        <div className="text-center mb-14">
+          <span className="inline-block px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200/80 rounded-full mb-3">
+            Who I Am
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+            About <span className="text-blue-600">Me</span>
+          </h2>
+          <p className="text-gray-600 max-w-2xl mx-auto">
+            My programming journey, the work I love doing, and who I am outside of code.
+          </p>
+        </div>
 
-        {/* Image + My Journey */}
-        <div className="flex flex-col lg:flex-row items-center gap-12">
-          
+        {/* Image + Story */}
+        <div className="flex flex-col lg:flex-row items-center gap-12 mb-16">
           {/* Profile Image */}
-          <div className="lg:w-1/2 overflow-hidden flex items-center justify-center">
-            <motion.img
-              src="/profile2.jpeg"
-              alt="Profile"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: "easeInOut" }}
-              viewport={{ once: false, amount: 0.2 }}
-              className="w-full max-w-sm h-auto object-cover rounded-2xl shadow-xl border-4 border-white"
-            />
+          <div className="lg:w-5/12 flex items-center justify-center">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, ease: "easeInOut" }}
+              viewport={{ once: true, amount: 0.2 }}
+              className="relative"
+            >
+              <img
+                src="/profile2.jpeg"
+                alt={profileInfo.name}
+                className="w-full max-w-sm h-auto object-cover rounded-2xl shadow-xl border-4 border-white"
+              />
+            </motion.div>
           </div>
 
-          {/* Text Content */}
+          {/* Journey, Work Style & Hobbies */}
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: "easeInOut" }}
-            viewport={{ once: false, amount: 0.2 }}
-            className="lg:w-1/2 w-full"
+            transition={{ duration: 0.7, ease: "easeInOut" }}
+            viewport={{ once: true, amount: 0.2 }}
+            className="lg:w-7/12 w-full"
           >
-            <div className="rounded-2xl p-8 bg-white border border-gray-200/90 shadow-lg text-gray-900">
-              <h3 className="text-2xl font-semibold mb-6 text-gray-900">My Journey</h3>
-              <p className="text-gray-600 mb-6 leading-relaxed">
-                I'm a passionate Full Stack Developer specializing in building modern, scalable, and responsive web applications. With hands-on expertise in React, Next.js, TypeScript, and Node.js, I bridge the gap between polished user experiences and robust backend architectures.
-              </p>
-              <p className="text-gray-600 mb-12 leading-relaxed">
-                I focus on writing clean, type-safe code, designing efficient databases with PostgreSQL, MongoDB, and Prisma ORM, and boosting performance with Redis caching. Leveraging modern tools like Tailwind CSS and shadcn/ui, I love turning complex ideas into seamless digital solutions.
-              </p>
+            <div className="rounded-2xl p-7 sm:p-8 bg-white border border-gray-200/90 shadow-lg space-y-6">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+                  My Programming Journey
+                </h3>
+                <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
+                  {aboutDetails.journey}
+                </p>
+              </div>
 
-              {/* Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {aboutInfo.map((data, index) => (
-                  <div
-                    key={index}
-                    className="bg-slate-50 border border-gray-200/80 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md cursor-pointer flex flex-col items-start gap-4"
-                  >
-                    <div className="text-3xl flex gap-3 items-center">
-                      <data.icon className="text-blue-600" />
-                      <h3 className="text-xl font-semibold text-gray-900">{data.title}</h3>
-                    </div>
-                   
-                    <p className="text-gray-600 text-sm leading-relaxed">{data.description}</p>
-                  </div>
-                ))}
+              <div>
+                <h4 className="text-lg font-semibold text-gray-900 mb-2">
+                  The Work I Enjoy
+                </h4>
+                <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
+                  {aboutDetails.workStyle}
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-lg font-semibold text-gray-900 mb-2">
+                  Beyond Coding & Hobbies
+                </h4>
+                <p className="text-gray-600 leading-relaxed text-sm sm:text-base mb-4">
+                  {aboutDetails.personality}
+                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  {aboutDetails.hobbies.map((hobby) => {
+                    const HobbyIcon = hobby.icon;
+                    return (
+                      <span
+                        key={hobby.label}
+                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50/70 border border-blue-200/70 text-gray-800 text-xs sm:text-sm font-medium"
+                      >
+                        <HobbyIcon className="text-blue-600 shrink-0" />
+                        <span>{hobby.label}</span>
+                      </span>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </motion.div>
+        </div>
 
+        {/* Core Focus Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {aboutInfo.map((data, index) => (
+            <div
+              key={index}
+              className="bg-white border border-gray-200/90 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md flex flex-col items-start gap-3"
+            >
+              <div className="flex gap-3 items-center">
+                <div className="p-2.5 rounded-xl bg-blue-50 text-blue-600 text-xl">
+                  <data.icon />
+                </div>
+                <h3 className="text-lg font-semibold text-gray-900">{data.title}</h3>
+              </div>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                {data.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
-    </motion.div>
+    </motion.section>
   );
 }
 

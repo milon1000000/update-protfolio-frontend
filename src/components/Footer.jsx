@@ -1,19 +1,20 @@
 import React from "react";
 import { FaFacebook, FaGithub, FaLinkedin } from "react-icons/fa";
 import { motion } from "framer-motion";
+import { profileInfo } from "../assets/assets";
 
 function Footer() {
   return (
     <footer className="bg-gray-50 text-gray-600 border-t border-gray-200 py-12">
       <div className="container mx-auto px-6 flex flex-col items-center space-y-6">
-        
         {/* Social Icons */}
         <div className="flex space-x-6 text-2xl">
           <motion.a
             whileHover={{ scale: 1.15 }}
-            href="https://github.com/milon1000000"
+            href={profileInfo.socials.github}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub"
             className="text-gray-600 hover:text-blue-600 transition duration-300"
           >
             <FaGithub />
@@ -21,9 +22,10 @@ function Footer() {
 
           <motion.a
             whileHover={{ scale: 1.15 }}
-            href="https://www.linkedin.com/in/md-mahinur-rahman-milon-a70748317"
+            href={profileInfo.socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="LinkedIn"
             className="text-gray-600 hover:text-blue-600 transition duration-300"
           >
             <FaLinkedin />
@@ -31,9 +33,10 @@ function Footer() {
 
           <motion.a
             whileHover={{ scale: 1.15 }}
-            href="https://www.facebook.com/share/1KombUH9QW"
+            href={profileInfo.socials.facebook}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Facebook"
             className="text-gray-600 hover:text-blue-600 transition duration-300"
           >
             <FaFacebook />
@@ -45,7 +48,7 @@ function Footer() {
 
         {/* Copyright */}
         <p className="text-sm text-gray-500 font-medium">
-          © {new Date().getFullYear()} Mahinur Milon. All Rights Reserved.
+          © {new Date().getFullYear()} {profileInfo.shortName}. All Rights Reserved.
         </p>
       </div>
     </footer>

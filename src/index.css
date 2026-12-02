@@ -26,7 +26,7 @@ body {
 
 @keyframes typing {
   from { width: 0; }
-  to   { width: 18ch; } 
+  to   { width: 20ch; } 
 }
 
 @keyframes blink-caret {

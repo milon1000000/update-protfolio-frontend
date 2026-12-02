@@ -11,7 +11,7 @@ function Projects() {
       transition={{ duration: 0.6, ease: "easeInOut" }}
       viewport={{ once: true, amount: 0.15 }}
       id="projects"
-      className='py-24 bg-gray-50/70 text-gray-900'
+      className='py-24 bg-white text-gray-900'
     >
       <div className='container mx-auto px-6 max-w-6xl'>
         {/* Section Header */}
@@ -30,7 +30,7 @@ function Projects() {
         {/* 2-Column Balanced Grid */}
         <div className='grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10'>
           {projects.map((project, index) => (
-            <ProjectCard key={index} index={index} {...project} />
+            <ProjectCard key={project.slug || index} index={index} {...project} />
           ))}
         </div>
       </div>
