@@ -110,6 +110,14 @@ function ResumeModal({ isOpen, onClose }) {
               >
                 <FaGithub /> GitHub
               </a>
+              <a
+                href="https://milon-protfolio-omega-self.vercel.app"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-blue-600 hover:underline font-medium"
+              >
+                <FiExternalLink /> Portfolio
+              </a>
             </div>
           </div>
 
@@ -144,7 +152,7 @@ function ResumeModal({ isOpen, onClose }) {
               Projects
             </h4>
             <div className="space-y-3.5">
-              {projects.slice(0, 3).map((proj) => (
+              {projects.map((proj) => (
                 <div key={proj.slug} className="text-xs sm:text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-bold text-gray-900">{proj.title}</span>

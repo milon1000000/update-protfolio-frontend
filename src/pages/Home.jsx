@@ -9,16 +9,14 @@ import Footer from "../components/Footer";
 
 function Home() {
   return (
-    <div>
+    <div className="bg-[#fafafa] dark:bg-[#141414] transition-colors duration-300">
       <Hero />
-      <div className="print:hidden">
-        <About />
-        <Skills />
-        <Education />
-        <Projects />
-        <Contact />
-        <Footer />
-      </div>
+      <About />
+      <Skills />
+      <Education />
+      <Projects />
+      <Contact />
+      <Footer />
     </div>
   );
 }

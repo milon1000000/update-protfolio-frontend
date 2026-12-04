@@ -11,6 +11,7 @@ import { FaGithub } from "react-icons/fa";
 import { projects } from "../assets/assets";
 import Footer from "../components/Footer";
 import ProjectImageCarousel from "../components/ProjectImageCarousel";
+import AuroraBackground from "../components/AuroraBackground";
 
 function ProjectDetails() {
   const { slug } = useParams();
@@ -23,17 +24,18 @@ function ProjectDetails() {
 
   if (!project) {
     return (
-      <div className="min-h-screen flex flex-col justify-between bg-white text-gray-900 pt-28">
-        <div className="container mx-auto px-6 max-w-3xl py-20 text-center">
-          <h1 className="text-3xl font-bold text-gray-900 mb-3">
+      <div className="relative min-h-screen flex flex-col justify-between bg-[#fafafa] dark:bg-[#141414] text-neutral-900 dark:text-neutral-100 pt-28 overflow-hidden">
+        <AuroraBackground intensity="subtle" />
+        <div className="relative z-10 container mx-auto px-6 max-w-3xl py-20 text-center">
+          <h1 className="text-3xl font-bold text-neutral-950 dark:text-white mb-3">
             Project Not Found
           </h1>
-          <p className="text-gray-600 mb-8">
+          <p className="text-neutral-600 dark:text-neutral-400 mb-8">
             The project you are looking for does not exist or may have been moved.
           </p>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#141414] hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-[#141414] font-semibold rounded-xl transition"
           >
             <FiArrowLeft />
             <span>Back to Home</span>
@@ -45,12 +47,14 @@ function ProjectDetails() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-gray-50/50 text-gray-900 pt-24">
+    <div className="relative min-h-screen flex flex-col justify-between bg-[#fafafa] dark:bg-[#141414] text-neutral-900 dark:text-neutral-100 pt-24 overflow-hidden transition-colors duration-300">
+      <AuroraBackground intensity="subtle" />
+
       <motion.main
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
-        className="container mx-auto px-6 max-w-5xl py-10 sm:py-14"
+        className="relative z-10 container mx-auto px-6 max-w-5xl py-10 sm:py-14"
       >
         {/* Back Navigation */}
         <button
@@ -62,19 +66,19 @@ function ProjectDetails() {
               if (el) el.scrollIntoView({ behavior: "smooth" });
             }, 120);
           }}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-blue-600 bg-white border border-gray-200 hover:border-blue-300 px-4 py-2 rounded-xl shadow-2xs mb-8 transition cursor-pointer"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-700 hover:text-neutral-950 dark:text-neutral-200 dark:hover:text-white bg-white dark:bg-[#1f1f1f] border border-neutral-200 dark:border-white/10 hover:border-[#e86a17]/50 px-4 py-2 rounded-xl shadow-2xs mb-8 transition cursor-pointer"
         >
           <FiArrowLeft />
           <span>Back to Projects</span>
         </button>
 
         {/* Project Hero Card */}
-        <div className="bg-white border border-gray-200/90 rounded-2xl overflow-hidden shadow-lg mb-8">
-          <div className="flex items-center gap-1.5 px-4 py-3 bg-gray-100 border-b border-gray-200">
-            <span className="w-3 h-3 rounded-full bg-red-500/80"></span>
-            <span className="w-3 h-3 rounded-full bg-yellow-500/80"></span>
-            <span className="w-3 h-3 rounded-full bg-green-500/80"></span>
-            <span className="ml-2 text-xs text-gray-500 font-mono">
+        <div className="bg-white dark:bg-[#1f1f1f] border border-neutral-200/90 dark:border-white/[0.08] rounded-2xl overflow-hidden shadow-xl dark:shadow-2xl mb-8">
+          <div className="flex items-center gap-1.5 px-4 py-3 bg-neutral-100 dark:bg-[#222222] border-b border-neutral-200 dark:border-white/[0.08]">
+            <span className="w-3 h-3 rounded-full bg-red-400/80"></span>
+            <span className="w-3 h-3 rounded-full bg-amber-400/80"></span>
+            <span className="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+            <span className="ml-2 text-xs text-neutral-500 dark:text-neutral-400 font-mono truncate">
               {project.demo}
             </span>
           </div>
@@ -89,10 +93,10 @@ function ProjectDetails() {
           <div className="p-6 sm:p-10">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
               <div>
-                <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 rounded-full mb-2">
+                <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#c24e12] dark:text-orange-300 bg-[#e86a17]/10 border border-[#e86a17]/25 rounded-full mb-2">
                   Project Case Study
                 </span>
-                <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900">
+                <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-950 dark:text-white">
                   {project.title}
                 </h1>
               </div>
@@ -102,7 +106,7 @@ function ProjectDetails() {
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold text-sm rounded-xl shadow-md shadow-blue-600/20 transition"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#141414] hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-[#141414] font-semibold text-sm rounded-xl shadow-md dark:shadow-[0_0_20px_rgba(255,255,255,0.12)] transition"
                 >
                   <FiExternalLink />
                   <span>Live Project</span>
@@ -112,7 +116,7 @@ function ProjectDetails() {
                   href={project.code}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-gray-50 text-gray-800 hover:text-blue-600 font-semibold text-sm rounded-xl border border-gray-300 hover:border-blue-300 transition"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-neutral-100 hover:bg-neutral-200 dark:bg-[#292929] dark:hover:bg-[#303030] text-neutral-900 dark:text-white font-semibold text-sm rounded-xl border border-neutral-200 dark:border-white/10 hover:border-[#e86a17]/50 transition"
                 >
                   <FaGithub className="text-base" />
                   <span>Client Repository</span>
@@ -122,17 +126,17 @@ function ProjectDetails() {
 
             {/* Brief Description */}
             <div className="mb-8">
-              <h2 className="text-lg font-bold text-gray-900 mb-2">
+              <h2 className="text-lg font-bold text-neutral-950 dark:text-white mb-2">
                 Project Overview
               </h2>
-              <p className="text-gray-600 leading-relaxed text-base">
+              <p className="text-neutral-600 dark:text-neutral-300 leading-relaxed text-base">
                 {project.description}
               </p>
             </div>
 
             {/* Main Technology Stack */}
             <div>
-              <h2 className="text-lg font-bold text-gray-900 mb-3">
+              <h2 className="text-lg font-bold text-neutral-950 dark:text-white mb-3">
                 Main Technology Stack Used
               </h2>
               <div className="flex flex-wrap gap-2.5">
@@ -144,9 +148,9 @@ function ProjectDetails() {
                       href={item.link}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 bg-slate-50 hover:bg-blue-50 text-gray-800 hover:text-blue-700 rounded-xl text-sm font-medium border border-gray-200 hover:border-blue-300 transition"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 bg-neutral-100 hover:bg-neutral-200/70 dark:bg-white/[0.05] dark:hover:bg-white/[0.09] text-neutral-800 dark:text-neutral-200 hover:text-[#e86a17] dark:hover:text-orange-300 rounded-xl text-sm font-medium border border-neutral-200 dark:border-white/[0.08] hover:border-[#e86a17]/45 transition"
                     >
-                      {Icon && <Icon className="text-blue-600 text-base shrink-0" />}
+                      {Icon && <Icon className="text-[#e86a17] text-base shrink-0" />}
                       <span>{item.name}</span>
                     </a>
                   );
@@ -159,12 +163,12 @@ function ProjectDetails() {
         {/* Challenges & Future Plans Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Challenges Faced */}
-          <div className="bg-white border border-gray-200/90 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div className="bg-white dark:bg-[#1f1f1f] border border-neutral-200/90 dark:border-white/[0.08] rounded-2xl p-6 sm:p-8 shadow-sm dark:shadow-lg">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2.5 rounded-xl bg-amber-50 text-amber-600 border border-amber-200/70">
+              <div className="p-2.5 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/25">
                 <FiAlertTriangle className="text-xl" />
               </div>
-              <h2 className="text-xl font-bold text-gray-900">
+              <h2 className="text-xl font-bold text-neutral-950 dark:text-white">
                 Challenges Faced
               </h2>
             </div>
@@ -172,9 +176,9 @@ function ProjectDetails() {
               {project.challenges.map((challenge, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-3 text-sm sm:text-base text-gray-600 leading-relaxed"
+                  className="flex items-start gap-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed"
                 >
-                  <span className="mt-2 w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                  <span className="mt-2 w-2 h-2 rounded-full bg-amber-500 dark:bg-amber-400 shrink-0"></span>
                   <span>{challenge}</span>
                 </li>
               ))}
@@ -182,12 +186,12 @@ function ProjectDetails() {
           </div>
 
           {/* Potential Improvements & Future Plans */}
-          <div className="bg-white border border-gray-200/90 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div className="bg-white dark:bg-[#1f1f1f] border border-neutral-200/90 dark:border-white/[0.08] rounded-2xl p-6 sm:p-8 shadow-sm dark:shadow-lg">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2.5 rounded-xl bg-blue-50 text-blue-600 border border-blue-200/70">
+              <div className="p-2.5 rounded-xl bg-[#e86a17]/15 text-[#e86a17] border border-[#e86a17]/25">
                 <FiTrendingUp className="text-xl" />
               </div>
-              <h2 className="text-xl font-bold text-gray-900">
+              <h2 className="text-xl font-bold text-neutral-950 dark:text-white">
                 Future Plans & Improvements
               </h2>
             </div>
@@ -195,9 +199,9 @@ function ProjectDetails() {
               {project.improvements.map((plan, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-3 text-sm sm:text-base text-gray-600 leading-relaxed"
+                  className="flex items-start gap-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed"
                 >
-                  <span className="mt-2 w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>
+                  <span className="mt-2 w-2 h-2 rounded-full bg-[#e86a17] shrink-0"></span>
                   <span>{plan}</span>
                 </li>
               ))}
@@ -206,7 +210,9 @@ function ProjectDetails() {
         </div>
       </motion.main>
 
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }

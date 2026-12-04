@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 import {
   FiLoader,
   FiMail,
@@ -126,18 +125,28 @@ function Contact() {
       transition={{ duration: 0.7, ease: "easeInOut" }}
       viewport={{ once: true, amount: 0.1 }}
       id="contact"
-      className="py-24 bg-gray-50/70 text-gray-900"
+      className="relative py-24 bg-[#f4f4f5] dark:bg-[#181818] text-neutral-900 dark:text-neutral-100 border-t border-neutral-200/80 dark:border-white/[0.06] overflow-hidden transition-colors duration-300"
     >
-      <div className="container mx-auto px-6 max-w-6xl">
+      {/* Subtle Warm Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/3 w-[520px] h-[360px] rounded-full blur-[130px] opacity-15 dark:opacity-20"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(232, 106, 23, 0.5), transparent 70%)",
+        }}
+      />
+
+      <div className="relative z-10 container mx-auto px-6 max-w-6xl">
         {/* Heading */}
         <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200/80 rounded-full mb-3">
+          <span className="inline-block px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#c24e12] dark:text-orange-300 bg-orange-500/10 dark:bg-white/[0.05] border border-orange-500/20 dark:border-white/10 rounded-full mb-3">
             Let&apos;s Connect
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
-            Get In <span className="text-blue-600">Touch</span>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-neutral-950 dark:text-white">
+            Get In <span className="text-[#e86a17]">Touch</span>
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
             Have a project in mind, a job opportunity, or just want to say hello? Reach out directly via email, phone, WhatsApp, or the contact form below.
           </p>
         </div>
@@ -146,18 +155,18 @@ function Contact() {
           {/* Left Column: Direct Contact Info */}
           <div className="lg:col-span-2 space-y-4">
             {/* Email Card */}
-            <div className="bg-white border border-gray-200/90 rounded-2xl p-5 flex items-center justify-between gap-3 hover:border-blue-300 transition shadow-xs">
+            <div className="bg-white dark:bg-[#1f1f1f] border border-neutral-200/90 dark:border-white/[0.08] rounded-2xl p-5 flex items-center justify-between gap-3 hover:border-[#e86a17]/50 shadow-xs transition">
               <div className="flex items-center gap-4 min-w-0">
-                <div className="p-3 rounded-xl bg-blue-100 text-blue-600 shrink-0">
+                <div className="p-3 rounded-xl bg-[#e86a17]/15 border border-[#e86a17]/25 text-[#e86a17] shrink-0">
                   <FiMail className="text-xl" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                     Email Address
                   </p>
                   <a
                     href={`mailto:${profileInfo.email}`}
-                    className="text-sm sm:text-base font-semibold text-gray-900 hover:text-blue-600 transition truncate block"
+                    className="text-sm sm:text-base font-semibold text-neutral-950 dark:text-white hover:text-[#e86a17] transition truncate block"
                   >
                     {profileInfo.email}
                   </a>
@@ -168,10 +177,10 @@ function Contact() {
                 onClick={() => handleCopy(profileInfo.email, "Email")}
                 title="Copy Email"
                 aria-label="Copy Email"
-                className="p-2 rounded-lg bg-white border border-gray-200 text-gray-600 hover:text-blue-600 hover:border-blue-300 transition shrink-0 cursor-pointer"
+                className="p-2 rounded-lg bg-neutral-100 dark:bg-white/[0.05] border border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:border-[#e86a17]/50 transition shrink-0 cursor-pointer"
               >
                 {copiedField === "Email" ? (
-                  <FiCheck className="text-green-600" />
+                  <FiCheck className="text-emerald-500 dark:text-emerald-400" />
                 ) : (
                   <FiCopy />
                 )}
@@ -179,18 +188,18 @@ function Contact() {
             </div>
 
             {/* Phone Card */}
-            <div className="bg-white border border-gray-200/90 rounded-2xl p-5 flex items-center justify-between gap-3 hover:border-blue-300 transition shadow-xs">
+            <div className="bg-white dark:bg-[#1f1f1f] border border-neutral-200/90 dark:border-white/[0.08] rounded-2xl p-5 flex items-center justify-between gap-3 hover:border-[#e86a17]/50 shadow-xs transition">
               <div className="flex items-center gap-4 min-w-0">
-                <div className="p-3 rounded-xl bg-blue-100 text-blue-600 shrink-0">
+                <div className="p-3 rounded-xl bg-[#e86a17]/15 border border-[#e86a17]/25 text-[#e86a17] shrink-0">
                   <FiPhone className="text-xl" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                     Phone Number
                   </p>
                   <a
                     href={phoneHref}
-                    className="text-sm sm:text-base font-semibold text-gray-900 hover:text-blue-600 transition truncate block"
+                    className="text-sm sm:text-base font-semibold text-neutral-950 dark:text-white hover:text-[#e86a17] transition truncate block"
                   >
                     {profileInfo.phone}
                   </a>
@@ -201,10 +210,10 @@ function Contact() {
                 onClick={() => handleCopy(profileInfo.phone, "Phone")}
                 title="Copy Phone Number"
                 aria-label="Copy Phone Number"
-                className="p-2 rounded-lg bg-white border border-gray-200 text-gray-600 hover:text-blue-600 hover:border-blue-300 transition shrink-0 cursor-pointer"
+                className="p-2 rounded-lg bg-neutral-100 dark:bg-white/[0.05] border border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:border-[#e86a17]/50 transition shrink-0 cursor-pointer"
               >
                 {copiedField === "Phone" ? (
-                  <FiCheck className="text-green-600" />
+                  <FiCheck className="text-emerald-500 dark:text-emerald-400" />
                 ) : (
                   <FiCopy />
                 )}
@@ -212,19 +221,19 @@ function Contact() {
             </div>
 
             {/* WhatsApp Card */}
-            <div className="bg-white border border-gray-200/90 rounded-2xl p-5 flex items-center justify-between gap-3 hover:border-green-300 transition shadow-xs">
+            <div className="bg-white dark:bg-[#1f1f1f] border border-neutral-200/90 dark:border-white/[0.08] rounded-2xl p-5 flex items-center justify-between gap-3 hover:border-emerald-500/50 shadow-xs transition">
               <div className="flex items-center gap-4 min-w-0">
-                <div className="p-3 rounded-xl bg-green-100 text-green-600 shrink-0">
+                <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 shrink-0">
                   <FaWhatsapp className="text-xl" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                     WhatsApp
                   </p>
                   <a
                     href={profileInfo.whatsappLink}
                     onClick={handleWhatsAppClick}
-                    className="text-sm sm:text-base font-semibold text-gray-900 hover:text-green-600 transition truncate block"
+                    className="text-sm sm:text-base font-semibold text-neutral-950 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-300 transition truncate block"
                   >
                     {profileInfo.whatsapp}
                   </a>
@@ -233,30 +242,30 @@ function Contact() {
               <a
                 href={profileInfo.whatsappLink}
                 onClick={handleWhatsAppClick}
-                className="px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-semibold transition shrink-0"
+                className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-[#141414] text-xs font-bold transition shrink-0"
               >
                 Chat
               </a>
             </div>
 
             {/* Location + Socials Card */}
-            <div className="bg-white border border-gray-200/90 rounded-2xl p-5 space-y-4 shadow-xs">
+            <div className="bg-white dark:bg-[#1f1f1f] border border-neutral-200/90 dark:border-white/[0.08] rounded-2xl p-5 space-y-4 shadow-xs">
               <div className="flex items-center gap-4">
-                <div className="p-3 rounded-xl bg-blue-100 text-blue-600 shrink-0">
+                <div className="p-3 rounded-xl bg-[#e86a17]/15 border border-[#e86a17]/25 text-[#e86a17] shrink-0">
                   <FiMapPin className="text-xl" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                     Location
                   </p>
-                  <p className="text-sm sm:text-base font-semibold text-gray-900">
+                  <p className="text-sm sm:text-base font-semibold text-neutral-950 dark:text-white">
                     {profileInfo.location}
                   </p>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-gray-200/80 flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+              <div className="pt-3 border-t border-neutral-200 dark:border-white/[0.08] flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                   Social Profiles
                 </span>
                 <div className="flex items-center gap-2.5">
@@ -265,7 +274,7 @@ function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="p-2 rounded-lg bg-white border border-gray-200 text-gray-700 hover:text-blue-600 hover:border-blue-300 transition"
+                    className="p-2 rounded-lg bg-neutral-100 dark:bg-white/[0.05] border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-300 hover:text-[#e86a17] dark:hover:text-white hover:border-[#e86a17]/50 transition"
                   >
                     <FaGithub />
                   </a>
@@ -274,7 +283,7 @@ function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="p-2 rounded-lg bg-white border border-gray-200 text-gray-700 hover:text-blue-600 hover:border-blue-300 transition"
+                    className="p-2 rounded-lg bg-neutral-100 dark:bg-white/[0.05] border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-300 hover:text-[#e86a17] dark:hover:text-white hover:border-[#e86a17]/50 transition"
                   >
                     <FaLinkedin />
                   </a>
@@ -283,7 +292,7 @@ function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Facebook"
-                    className="p-2 rounded-lg bg-white border border-gray-200 text-gray-700 hover:text-blue-600 hover:border-blue-300 transition"
+                    className="p-2 rounded-lg bg-neutral-100 dark:bg-white/[0.05] border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-300 hover:text-[#e86a17] dark:hover:text-white hover:border-[#e86a17]/50 transition"
                   >
                     <FaFacebook />
                   </a>
@@ -293,17 +302,17 @@ function Contact() {
           </div>
 
           {/* Right Column: Form Card */}
-          <div className="lg:col-span-3 bg-white border border-gray-200/90 rounded-2xl p-6 sm:p-8 shadow-xl shadow-gray-200/50">
-            <h3 className="text-xl font-bold text-gray-900 mb-1">
+          <div className="lg:col-span-3 bg-white dark:bg-[#1f1f1f] border border-neutral-200/90 dark:border-white/[0.08] rounded-2xl p-6 sm:p-8 shadow-lg dark:shadow-2xl">
+            <h3 className="text-xl font-bold text-neutral-950 dark:text-white mb-1">
               Send a Direct Message
             </h3>
-            <p className="text-sm text-gray-500 mb-6">
+            <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-6">
               I typically respond within 24 hours.
             </p>
 
             <form className="space-y-5 relative" onSubmit={handleSubmit}>
               <div>
-                <label className="block text-gray-800 mb-2 text-sm font-medium">
+                <label className="block text-neutral-800 dark:text-neutral-200 mb-2 text-sm font-medium">
                   Your Name
                 </label>
                 <input
@@ -311,14 +320,14 @@ function Contact() {
                   name="name"
                   required
                   placeholder="Enter your name"
-                  className="w-full bg-white text-gray-900 rounded-xl px-4 py-3 border border-gray-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition placeholder:text-gray-400 shadow-2xs"
+                  className="w-full bg-neutral-100 dark:bg-[#292929] text-neutral-950 dark:text-white rounded-xl px-4 py-3 border border-neutral-300 dark:border-white/10 focus:border-[#e86a17] focus:ring-2 focus:ring-[#e86a17]/20 outline-none transition placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
                   value={formData.name}
                   onChange={handleChange}
                 />
               </div>
 
               <div>
-                <label className="block text-gray-800 mb-2 text-sm font-medium">
+                <label className="block text-neutral-800 dark:text-neutral-200 mb-2 text-sm font-medium">
                   Your Email
                 </label>
                 <input
@@ -326,14 +335,14 @@ function Contact() {
                   name="email"
                   required
                   placeholder="Enter your email"
-                  className="w-full bg-white text-gray-900 rounded-xl px-4 py-3 border border-gray-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition placeholder:text-gray-400 shadow-2xs"
+                  className="w-full bg-neutral-100 dark:bg-[#292929] text-neutral-950 dark:text-white rounded-xl px-4 py-3 border border-neutral-300 dark:border-white/10 focus:border-[#e86a17] focus:ring-2 focus:ring-[#e86a17]/20 outline-none transition placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
                   value={formData.email}
                   onChange={handleChange}
                 />
               </div>
 
               <div>
-                <label className="block text-gray-800 mb-2 text-sm font-medium">
+                <label className="block text-neutral-800 dark:text-neutral-200 mb-2 text-sm font-medium">
                   Your Message
                 </label>
                 <textarea
@@ -341,7 +350,7 @@ function Contact() {
                   required
                   rows="5"
                   placeholder="Write your message..."
-                  className="w-full bg-white text-gray-900 rounded-xl px-4 py-3 border border-gray-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition placeholder:text-gray-400 shadow-2xs"
+                  className="w-full bg-neutral-100 dark:bg-[#292929] text-neutral-950 dark:text-white rounded-xl px-4 py-3 border border-neutral-300 dark:border-white/10 focus:border-[#e86a17] focus:ring-2 focus:ring-[#e86a17]/20 outline-none transition placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
                   value={formData.message}
                   onChange={handleChange}
                 ></textarea>
@@ -351,7 +360,7 @@ function Contact() {
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.99 }}
                 type="submit"
-                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-blue-600/25 transition flex items-center justify-center cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full bg-[#141414] hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-[#141414] font-semibold py-3.5 rounded-xl shadow-md dark:shadow-[0_0_25px_rgba(255,255,255,0.12)] transition flex items-center justify-center cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 disabled={send}
               >
                 {send ? (
@@ -363,17 +372,6 @@ function Contact() {
             </form>
           </div>
         </div>
-
-        <ToastContainer
-          theme="light"
-          position={
-            typeof window !== "undefined" && window.innerWidth < 640
-              ? "top-center"
-              : "top-right"
-          }
-          autoClose={3000}
-          style={{ zIndex: 9999 }}
-        />
       </div>
     </motion.section>
   );

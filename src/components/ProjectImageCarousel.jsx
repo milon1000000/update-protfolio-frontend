@@ -38,29 +38,36 @@ function ProjectImageCarousel({
     <img
       src={gallery[safeIndex]}
       alt={`${title} screenshot ${safeIndex + 1}`}
-      className={`w-full h-full object-cover object-top transition-all duration-500 ${
-        zoomOnHover ? "group-hover:scale-105" : ""
+      className={`w-full ${
+        showThumbnails ? "max-h-[560px]" : "h-full"
+      } object-contain object-center mx-auto transition-transform duration-500 ${
+        zoomOnHover ? "group-hover:scale-[1.02]" : ""
       }`}
     />
   );
 
   return (
     <div>
-      <div className="relative aspect-video w-full overflow-hidden bg-gray-100">
+      <div
+        className={`relative w-full overflow-hidden bg-neutral-100 dark:bg-[#141414] flex items-center justify-center ${
+          showThumbnails ? "min-h-[240px] sm:min-h-[360px]" : "aspect-video"
+        }`}
+      >
         {linkTo ? (
-          <Link to={linkTo} className="block w-full h-full">
+          <Link
+            to={linkTo}
+            className="w-full h-full flex items-center justify-center"
+          >
             {imageElement}
           </Link>
         ) : (
           imageElement
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none"></div>
-
         {hasMultiple && (
           <>
             {/* Slide Counter */}
-            <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/70 backdrop-blur-xs text-white text-[11px] font-semibold tracking-wide pointer-events-none">
+            <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-neutral-900/80 dark:bg-[#141414]/85 backdrop-blur-md border border-white/15 text-white text-[11px] font-semibold tracking-wide pointer-events-none">
               {safeIndex + 1} / {gallery.length}
             </div>
 
@@ -69,7 +76,7 @@ function ProjectImageCarousel({
               type="button"
               onClick={handlePrev}
               aria-label="Previous image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-white text-gray-800 hover:text-blue-600 shadow-md flex items-center justify-center transition cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-[#141414] text-neutral-900 hover:text-white dark:bg-[#141414]/85 dark:hover:bg-white dark:text-white dark:hover:text-[#141414] border border-neutral-300 dark:border-white/15 backdrop-blur-md shadow-lg flex items-center justify-center transition cursor-pointer"
             >
               <FiChevronLeft className="text-lg" />
             </button>
@@ -79,13 +86,13 @@ function ProjectImageCarousel({
               type="button"
               onClick={handleNext}
               aria-label="Next image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-white text-gray-800 hover:text-blue-600 shadow-md flex items-center justify-center transition cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-[#141414] text-neutral-900 hover:text-white dark:bg-[#141414]/85 dark:hover:bg-white dark:text-white dark:hover:text-[#141414] border border-neutral-300 dark:border-white/15 backdrop-blur-md shadow-lg flex items-center justify-center transition cursor-pointer"
             >
               <FiChevronRight className="text-lg" />
             </button>
 
             {/* Dots */}
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/55 backdrop-blur-xs">
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-900/75 dark:bg-[#141414]/80 backdrop-blur-md border border-white/10">
               {gallery.map((_, idx) => (
                 <button
                   key={idx}
@@ -94,8 +101,8 @@ function ProjectImageCarousel({
                   aria-label={`View screenshot ${idx + 1}`}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
                     idx === safeIndex
-                      ? "w-5 bg-white"
-                      : "w-2 bg-white/55 hover:bg-white/85"
+                      ? "w-5 bg-[#e86a17]"
+                      : "w-2 bg-white/55 hover:bg-white/90"
                   }`}
                 />
               ))}
@@ -106,23 +113,23 @@ function ProjectImageCarousel({
 
       {/* Optional Thumbnail Strip for Project Details Page */}
       {showThumbnails && hasMultiple && (
-        <div className="flex items-center gap-3 px-4 sm:px-6 py-3 bg-slate-50 border-t border-gray-200 overflow-x-auto">
+        <div className="flex items-center gap-3 px-4 sm:px-6 py-3 bg-neutral-50 dark:bg-[#151515] border-t border-neutral-200 dark:border-white/[0.08] overflow-x-auto">
           {gallery.map((src, idx) => (
             <button
               key={src}
               type="button"
               onClick={(e) => handleSelect(e, idx)}
               aria-label={`Select screenshot ${idx + 1}`}
-              className={`relative w-24 sm:w-28 aspect-video rounded-lg overflow-hidden border-2 shrink-0 transition cursor-pointer ${
+              className={`relative w-24 sm:w-28 aspect-video rounded-lg overflow-hidden border-2 bg-neutral-100 dark:bg-[#141414] shrink-0 transition cursor-pointer ${
                 idx === safeIndex
-                  ? "border-blue-600 ring-2 ring-blue-600/25"
-                  : "border-gray-200 opacity-70 hover:opacity-100 hover:border-gray-300"
+                  ? "border-[#e86a17] ring-2 ring-[#e86a17]/25"
+                  : "border-neutral-300 dark:border-white/10 opacity-70 hover:opacity-100"
               }`}
             >
               <img
                 src={src}
                 alt={`${title} thumbnail ${idx + 1}`}
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-contain object-center"
               />
             </button>
           ))}

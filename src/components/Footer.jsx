@@ -5,7 +5,7 @@ import { profileInfo } from "../assets/assets";
 
 function Footer() {
   return (
-    <footer className="bg-gray-50 text-gray-600 border-t border-gray-200 py-12">
+    <footer className="bg-[#fafafa] dark:bg-[#141414] text-neutral-600 dark:text-neutral-400 border-t border-neutral-200 dark:border-white/[0.08] py-12 transition-colors duration-300">
       <div className="container mx-auto px-6 flex flex-col items-center space-y-6">
         {/* Social Icons */}
         <div className="flex space-x-6 text-2xl">
@@ -15,7 +15,7 @@ function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="text-gray-600 hover:text-blue-600 transition duration-300"
+            className="text-neutral-600 dark:text-neutral-400 hover:text-[#e86a17] transition duration-300"
           >
             <FaGithub />
           </motion.a>
@@ -26,7 +26,7 @@ function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="text-gray-600 hover:text-blue-600 transition duration-300"
+            className="text-neutral-600 dark:text-neutral-400 hover:text-[#e86a17] transition duration-300"
           >
             <FaLinkedin />
           </motion.a>
@@ -37,17 +37,17 @@ function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook"
-            className="text-gray-600 hover:text-blue-600 transition duration-300"
+            className="text-neutral-600 dark:text-neutral-400 hover:text-[#e86a17] transition duration-300"
           >
             <FaFacebook />
           </motion.a>
         </div>
 
         {/* Divider */}
-        <div className="w-20 h-1 bg-blue-600 rounded-full"></div>
+        <div className="w-20 h-0.5 bg-gradient-to-r from-[#d15a0e] via-[#e86a17] to-amber-400 rounded-full"></div>
 
         {/* Copyright */}
-        <p className="text-sm text-gray-500 font-medium">
+        <p className="text-sm text-neutral-500 font-medium">
           © {new Date().getFullYear()} {profileInfo.shortName}. All Rights Reserved.
         </p>
       </div>
